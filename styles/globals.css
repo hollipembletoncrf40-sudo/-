@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base typography using Tailwind Typography */
+.prose {
+  @apply prose-neutral dark:prose-invert max-w-none;
+}
+
+/* rehype-pretty-code styles for dark/light themes */
+/* Hide code blocks for the wrong theme */
+pre code[data-theme='dark'],
+pre code[data-theme*='dark'],
+code[data-theme='dark'],
+code[data-theme*='dark'] {
+  display: none;
+}
+html.dark pre code[data-theme='dark'],
+html.dark pre code[data-theme*='dark'],
+html.dark code[data-theme='dark'],
+html.dark code[data-theme*='dark'] {
+  display: block;
+}
+html.dark pre code[data-theme='light'],
+html.dark pre code[data-theme*='light'],
+html.dark code[data-theme='light'],
+html.dark code[data-theme*='light'] {
+  display: none;
+}
+
+pre {
+  @apply rounded-lg overflow-x-auto p-4 bg-neutral-950 text-neutral-100 border border-neutral-800;
+}
+code {
+  @apply font-mono text-sm;
+}
+
+/* Inline code */
+:not(pre) > code {
+  @apply px-1 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-100;
+}
+
+/* Anchor styles */
+.prose a {
+  @apply text-blue-600 dark:text-blue-400 underline underline-offset-2 hover:no-underline;
+}
+
+/* Image styles */
+.prose img {
+  @apply rounded-md;
+}
